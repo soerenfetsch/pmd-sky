@@ -143,7 +143,7 @@ extern void ov29_022E8BFC(bool8 value);
 extern void ov29_022E9F18(void);
 extern void InitFloorMusic(void);
 extern bool8 ov29_022ECF78(void);
-extern void ov29_022ECFB8(struct unk_dungeon_init *summary);
+extern void ov29_022ECFB8(struct unk_02094C18 *summary);
 extern void ov29_022ED030(void);
 extern void ov29_022ED0B0(void);
 extern void ov29_022EF738(void);
@@ -250,7 +250,7 @@ s32 RunDungeon(struct dungeon_init *dungeon_init_data, struct dungeon *dungeon)
     u8 init_field_0x4;
     u8 some_bool;
     bool8 guest_init_failure_flag;
-    s8 field_0xE;
+    s8 fade_out_mode;
     bool8 show_rescues_left;
     bool8 has_guest_pokemon;
     bool8 send_help_item;
@@ -258,14 +258,14 @@ s32 RunDungeon(struct dungeon_init *dungeon_init_data, struct dungeon *dungeon)
     some_flag_storage.value = 0;
     guest_init_failure_flag = some_flag_storage.value;
     init_field_0x4 = dungeon_init_data->field_0x4;
-    field_0xE = dungeon_init_data->field_0xE;
+    fade_out_mode = dungeon_init_data->fade_out_mode;
     show_rescues_left = dungeon_init_data->show_rescues_left;
     has_guest_pokemon = dungeon_init_data->has_guest_pokemon;
     send_help_item = dungeon_init_data->send_help_item;
 
     some_bool = (init_field_0x4 == 0);
 
-    if (field_0xE == 1)
+    if (fade_out_mode == 1)
     {
         // A function that uses the screen as inputs
         // Could be something like fading dungeon from white or the other way around?
@@ -372,7 +372,7 @@ s32 RunDungeon(struct dungeon_init *dungeon_init_data, struct dungeon *dungeon)
     ov29_023480FC();
     ov29_022DDE00(2);
 
-    if (dungeon_init_data->field_0xE != 1)
+    if (dungeon_init_data->fade_out_mode != 1)
     {
         ov29_022DEADC();
     }
@@ -504,7 +504,7 @@ s32 RunDungeon(struct dungeon_init *dungeon_init_data, struct dungeon *dungeon)
         }
     }
 
-    if (dungeon_init_data->field_0xE != 1)
+    if (dungeon_init_data->fade_out_mode != 1)
     {
         ov29_022DEB40();  // Again some dungeon fading
     }
@@ -980,7 +980,7 @@ s32 RunDungeon(struct dungeon_init *dungeon_init_data, struct dungeon *dungeon)
         if (dungeon_loc->quicksave_flag)
         {
             ov29_0234CA84();
-            dungeon_init_data->field_0xB0 = 3;
+            dungeon_init_data->getout_result = 3;
             dungeon_loc = DUNGEON_PTR[0];
             dungeon_init_data->field_0xB4 = dungeon_loc->id;
             dungeon_init_data->field_0xB5 = dungeon_loc->floor;
@@ -1107,7 +1107,7 @@ s32 RunDungeon(struct dungeon_init *dungeon_init_data, struct dungeon *dungeon)
 
         if (DUNGEON_PTR[0]->field_0xa == 0)
         {
-            ov29_022ECFB8(&dungeon_init_data->field_0xC0);
+            ov29_022ECFB8(&dungeon_init_data->result_summary);
             DUNGEON_PTR[0]->thief_alert_event = FALSE;
             SetDungeonMusicOverrideEvent(0);
             DUNGEON_PTR[0]->monster_house_triggered_event = FALSE;
@@ -1124,7 +1124,7 @@ s32 RunDungeon(struct dungeon_init *dungeon_init_data, struct dungeon *dungeon)
         {
             if (DUNGEON_PTR[0]->field_0xa != 0)
             {
-                dungeon_init_data->field_0xB0 = -2;
+                dungeon_init_data->getout_result = -2;
                 MemZero((u8 *)&dungeon_init_data->result_location_seed,
                         sizeof(dungeon_init_data->result_location_seed));
                 current_dungeon = DUNGEON_PTR[0];
@@ -1139,7 +1139,7 @@ s32 RunDungeon(struct dungeon_init *dungeon_init_data, struct dungeon *dungeon)
             }
             else
             {
-                dungeon_init_data->field_0xB0 = -1;
+                dungeon_init_data->getout_result = -1;
                 ov29_023488C8();
 
                 break;
@@ -1152,21 +1152,21 @@ s32 RunDungeon(struct dungeon_init *dungeon_init_data, struct dungeon *dungeon)
 
             if (dungeon_objective == OBJECTIVE_RESCUE)
             {
-                dungeon_init_data->field_0xB0 = 4;
+                dungeon_init_data->getout_result = 4;
 
                 break;
             }
 
             if (dungeon_objective == OBJECTIVE_UNK_GAME_MODE_5)
             {
-                dungeon_init_data->field_0xB0 = 1;
+                dungeon_init_data->getout_result = 1;
 
                 break;
             }
 
             if (dungeon_objective == OBJECTIVE_STORY)
             {
-                dungeon_init_data->field_0xB0 = 1;
+                dungeon_init_data->getout_result = 1;
                 ov29_02348894();
 
                 break;
@@ -1175,14 +1175,14 @@ s32 RunDungeon(struct dungeon_init *dungeon_init_data, struct dungeon *dungeon)
             // default case
             ov29_02348918();
             ov29_02348994();
-            dungeon_init_data->field_0xB0 = 1;
+            dungeon_init_data->getout_result = 1;
             ov29_02348894();
 
             break;
         }
         else
         {
-            dungeon_init_data->field_0xB0 = 2;
+            dungeon_init_data->getout_result = 2;
 
             if ((s8)DUNGEON_PTR[0]->dungeon_objective == OBJECTIVE_NORMAL)
             {
@@ -1207,30 +1207,30 @@ s32 RunDungeon(struct dungeon_init *dungeon_init_data, struct dungeon *dungeon)
 
     if (dungeon_init_data != NULL)
     {
-        if (dungeon_init_data->field_0xB0 != -2 &&
-            dungeon_init_data->field_0xB0 != 3)
+        if (dungeon_init_data->getout_result != -2 &&
+            dungeon_init_data->getout_result != 3)
         {
             sub_02057E90();
             sub_02058644(-1);
         }
 
-        if (dungeon_init_data->field_0xB0 == 1 ||
-            dungeon_init_data->field_0xB0 == 4 ||
-            dungeon_init_data->field_0xB0 == 2)
+        if (dungeon_init_data->getout_result == 1 ||
+            dungeon_init_data->getout_result == 4 ||
+            dungeon_init_data->getout_result == 2)
         {
             ov29_02346DA4();
             RefillTeam();
         }
-        else if (dungeon_init_data->field_0xB0 == -1)
+        else if (dungeon_init_data->getout_result == -1)
         {
             ov29_02346E48();
             ov29_022F7E34();
             sub_02057EF4();
         }
 
-        if (dungeon_init_data->field_0xB0 == 1 ||
-            dungeon_init_data->field_0xB0 == 4 ||
-            dungeon_init_data->field_0xB0 == 2)
+        if (dungeon_init_data->getout_result == 1 ||
+            dungeon_init_data->getout_result == 4 ||
+            dungeon_init_data->getout_result == 2)
         {
             dungeon_init_data->field_0x1A8 = 1;
         }

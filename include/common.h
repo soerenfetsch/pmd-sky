@@ -51,6 +51,12 @@ struct ground_monster {
     char name[10];               // 0x3A: Display name of the monster
 };
 
+// Can be used for assignment for the team_member flags bitfield
+enum team_member_flags {
+    TEAM_MEMBER_FLAG_VALID = 1 << 0,
+    TEAM_MEMBER_FLAG_UNK_1 = 1 << 1,
+};
+
 // Stores information about active team members, including those from special episodes.
 // A lot of the fields seem to be analogous to fields on struct monster.
 struct team_member {

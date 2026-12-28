@@ -41,7 +41,7 @@ void sub_0204E974(s8 arg0) {
 
     unk0 = sub_0205B77C();
     DUNGEON_INIT_MAIN.dungeon_objective = 2;
-    DUNGEON_INIT_MAIN.field_0xE = -1;
+    DUNGEON_INIT_MAIN.fade_out_mode = -1;
     // Dungeon index 0xD6 maps to dungeon ID 0 in DUNGEON_SWAP_ID_TABLE
     DUNGEON_INIT_MAIN.dungeon_idx = 0xD6;
     DUNGEON_INIT_MAIN.field_0x12 = arg0;
@@ -76,7 +76,7 @@ void InitDungeonInit(struct dungeon_init* dg_init, s16 dungeon_idx)
     dg_init->field_0x12 = -1;
     dg_init->dungeon_game_version_id = GAME_SKY;
     dg_init->dungeon_objective = 0;
-    dg_init->field_0xE = -1;
+    dg_init->fade_out_mode = -1;
     dg_init->field_0x4 = 0;
     dg_init->has_guest_pokemon = FALSE;
     dg_init->send_help_item = FALSE;
@@ -281,7 +281,7 @@ s32 IsNoLossPenaltyDungeon(s16 dungeon_id) {
 }
 
 void sub_0204F024(s32 value) {
-   DUNGEON_INIT_MAIN.field_0xE = value;
+   DUNGEON_INIT_MAIN.fade_out_mode = value;
 }
 
 s8 sub_0204F034(void) {

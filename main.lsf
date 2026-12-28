@@ -597,6 +597,8 @@ Overlay OVY_10
 	Object asm/overlay_10_022BFF78.o
 	Object src/overlay_10_022C2574.o
 	Object asm/overlay_10_022C2588.o
+	Object src/main_game.o
+	Object asm/overlay_10_022C3138.o
 	Object src/overlay_10_022C434C.o
 	Object asm/overlay_10_022C4394.o
 	Object src/dungeon_parameters.o

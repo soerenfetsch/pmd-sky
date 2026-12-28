@@ -5,6 +5,7 @@
 #include "dungeon_location_seed.h"
 #include "util.h"
 #include "item.h"
+#include "directory_file.h"
 
 // Unknown struct used during dungeon initialisation
 struct unk {
@@ -41,7 +42,8 @@ struct dungeon_init {
     bool8 skip_faint_animation_flag; // 0xC: Copied into dungeon::skip_faint_animation_flag
     // 0xD: Copied into dungeon::dungeon_objective.
     s8 dungeon_objective;
-    s8 field_0xE;
+    // 0xE: Which dungeon fading mode is performed
+    s8 fade_out_mode;
     bool8 has_guest_pokemon; // 0xF: If true, a guest pokémon will be added to your team
     bool8 send_help_item;    // 0x10: If true, you recive an item at the start of the dungeon
     bool8 show_rescues_left; // 0x11: If true, you get a message saying how many rescue chances you
@@ -62,17 +64,18 @@ struct dungeon_init {
     // dungeon::dungeon_game_version_id. Uncertain when the game decides to load the
     // Time/Darkness version of dungeons.
     enum game_id dungeon_game_version_id;
-    s32 field_0xB0;
+    // 0xB0: Shows the result of dungeon mode for control flow purposes
+    s32 getout_result;
     u8 field_0xB4; // Gets set to dungeon::id during dungeon init
     u8 field_0xB5; // Gets set to dungeon::floor during dungeon init
     u8 field_0xB6;
     u8 field_0xB7;
     // 0xB8: Output location and seed populated by RunDungeon on failure when
-    // field_0xB0 is set to -2. Contains the current dungeon ID, floor, and
+    // getout_result is set to -2. Contains the current dungeon ID, floor, and
     // rescue PRNG preseed (at 0xBC); the two remaining bytes are cleared.
     dungeon_location_seed result_location_seed;
-    // 0xC0: Used as a base address at [EU]0x22E0A4C
-    struct unk_dungeon_init field_0xC0;
+    // 0xC0: Contains the expedition summary data
+    struct unk_02094C18 result_summary;
     u8 field_0x1A8;
     // Probably padding, these bytes aren't accessed by the funtion that inits this struct
     u8 field_0x1A9;

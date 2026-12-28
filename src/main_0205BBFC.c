@@ -30,14 +30,14 @@ void sub_0205BC30(u32 a, u32 b)
     _020B0A54.struct1.unk8.monster->joined_at = sub_02051788(_020B0A54.struct1.unk8.monster->joined_at);
 }
 
-void sub_0205BC94(struct unkStruct_0205BC94 *p)
+void sub_0205BC94(struct item *item)
 {
     struct unkStruct_020B0A54_unk8_inner *inner = _020B0A54.struct1.unk8.unk8;
 
-    p->unk0 = inner->unk44;
-    p->unk2 = inner->unk46;
-    p->unk4 = inner->unk48;
-    *(u8 *)p = 1;
+    *(u16*)item = inner->unk44;
+    item->quantity = inner->unk46;
+    item->id = inner->unk48;
+    item->flags = 1;
 }
 
 void sub_0205BCC4(u16* src)
