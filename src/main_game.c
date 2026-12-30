@@ -3,6 +3,7 @@
 #include "debug.h"
 #include "item.h"
 #include "audio.h"
+#include "dungeon.h"
 #include "game_mode.h"
 #include "dungeon_init.h"
 #include "dungeon_init_2.h"
@@ -20,7 +21,9 @@
 #include "main_0200F874.h"
 #include "main_02048BB4.h"
 #include "main_02048CB8.h"
+#include "main_0204E1E4.h"
 #include "main_0204F050.h"
+#include "main_0204F1F0.h"
 #include "main_0204FB9C.h"
 #include "main_0205B690.h"
 #include "main_0205B77C.h"
@@ -36,12 +39,8 @@ void LoadDungeonInitMain(struct dungeon_init*);
 void LoadOverlay(s32);
 void UnloadOverlay(s32);
 s32 RunDungeonMode(struct dungeon_init* init, s32 arg1);
-void sub_0204E1E4(void);
 s8 sub_0204E7B8(void);
-void sub_0204E8EC(void*);
 bool8 sub_0204F1B4(s8*);
-void sub_0204F1F0(void*, u8);
-bool8 sub_0204F244(void*);
 s8 sub_02057CE8(void);
 void sub_020582E0(u8 held_by);
 void sub_020587C8(void);
@@ -80,7 +79,7 @@ bool8 MainGame(s32 arg0)
 
     InitAudioCooldowns();
     FadeOutAllAudio(16);
-    sub_0204E1E4();
+    InitDungeonResult();
 
     if (arg0 == 0)
     {
@@ -213,7 +212,7 @@ bool8 MainGame(s32 arg0)
                 struct dungeon_result dungeon_result;
                 bool8 no_loss_penalty = FALSE;
 
-                sub_0204F244(&dungeon_result);
+                GetDungeonResult(&dungeon_result);
 
                 if (GetGameMode() == GAME_MODE_NORMAL || GetGameMode() == GAME_MODE_SPECIAL_EPISODE)
                 {
@@ -503,7 +502,7 @@ bool8 MainGame(s32 arg0)
 
                     if (!run_dungeon)
                     {
-                        sub_0200C4CC(&dungeon_init.result_summary);
+                        CopyDefaultDungeonResult(&dungeon_init.result_summary);
                     }
                 }
             }
@@ -565,11 +564,11 @@ bool8 MainGame(s32 arg0)
                 // Store the dungeon result
                 if (script_var_val == 8 || script_var_val == 9 || script_var_val == 11)
                 {
-                    sub_0204F1F0(&dungeon_init.result_summary, 1);
+                    SetDungeonResult(&dungeon_init.result_summary, TRUE);
                 }
                 else
                 {
-                    sub_0204F1F0(NULL, 0);
+                    SetDungeonResult(NULL, FALSE);
                 }
             }
         }

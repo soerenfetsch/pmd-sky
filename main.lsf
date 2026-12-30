@@ -240,9 +240,13 @@ Static main
 	Object asm/main_0204DBA0.o
 	Object src/main_0204DD80.o
 	Object asm/main_0204DE7C.o
+	Object src/main_0204E1E4.o
+	Object asm/main_0204E210.o
 	Object src/dungeon_init.o
 	Object src/main_0204F050.o
 	Object asm/main_0204F0A0.o
+	Object src/main_0204F1F0.o
+	Object asm/main_0204F284.o
 	Object src/main_0204F9B8.o
 	Object src/main_0204FA24.o
 	Object src/main_0204FB9C.o
@@ -836,7 +840,6 @@ Overlay OVY_29
 	Object src/overlay_29_022EC7E8.o
 	Object asm/overlay_29_022EC85C.o
 	Object src/overlay_29_022ECDC0.o
-	Object asm/overlay_29_022ECDE4.o
 	Object src/overlay_29_022ECF44.o
 	Object asm/overlay_29_022ECF78.o
 	Object src/overlay_29_022ED01C.o

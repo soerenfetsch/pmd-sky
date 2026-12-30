@@ -1001,14 +1001,14 @@ _022F8284:
 	add r3, r2, #0x248
 	mov r2, sl
 	add r3, r3, #0x400
-	bl CreateMonsterSummaryFromEntityOuter
+	bl CreateDungeonResult
 	b _022F82C8
 _022F82B4:
 	mov r0, sb
 	mov r1, r8
 	mov r2, sl
 	mov r3, #0
-	bl CreateMonsterSummaryFromEntityOuter
+	bl CreateDungeonResult
 _022F82C8:
 	ldr r0, _022F85E8 ; =0x0000025E
 	cmp sb, r0

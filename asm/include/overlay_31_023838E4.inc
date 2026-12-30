@@ -26,7 +26,7 @@
 .public CreateDialogueBox
 .public CreateInventoryMenu
 .public CreateInventoryMenuOuter
-.public CreateMonsterSummaryFromEntityOuter
+.public CreateDungeonResult
 .public CreateMonsterSummaryFromMonster
 .public CreateParentMenu
 .public CreateParentMenuFromStringIds

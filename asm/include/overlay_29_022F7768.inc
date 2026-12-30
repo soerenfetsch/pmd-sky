@@ -5,7 +5,7 @@
 .public CheckBossFightVictory
 .public CheckTeamMemberIdx
 .public ClearMonsterStatusIconInfo
-.public CreateMonsterSummaryFromEntityOuter
+.public CreateDungeonResult
 .public CreateTemporaryEntity
 .public DeleteWanTableEntryVeneer
 .public DetermineMonsterShadow

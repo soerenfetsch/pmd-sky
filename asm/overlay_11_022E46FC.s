@@ -2421,7 +2421,7 @@ _022E6728:
 	b _022E68AC
 _022E6730:
 	mov r0, #0
-	bl sub_0204F244
+	bl GetDungeonResult
 	cmp r0, #0
 	beq _022E6748
 	bl ov11_0230CE1C
@@ -3843,7 +3843,7 @@ _022E7A08:
 	b _022E7AC0
 _022E7A14:
 	add r0, sp, #0x8c
-	bl sub_0204F244
+	bl GetDungeonResult
 	cmp r0, #0
 	beq _022E7A40
 	add r0, sp, #0x8c
@@ -3852,7 +3852,7 @@ _022E7A14:
 	cmp r6, #0
 	mov r1, #1
 	strgeb r6, [sp, #0xe9]
-	bl sub_0204F1F0
+	bl SetDungeonResult
 _022E7A40:
 	mov r0, #0
 	b _022E7AC0

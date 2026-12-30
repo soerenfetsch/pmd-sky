@@ -236,8 +236,8 @@
 .public sub_0204E70C
 .public sub_0204E974
 .public sub_0204F1B4
-.public sub_0204F1F0
-.public sub_0204F244
+.public SetDungeonResult
+.public GetDungeonResult
 .public sub_0204F488
 .public sub_02055CCC
 .public sub_02056410

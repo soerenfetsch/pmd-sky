@@ -1,9 +1,0 @@
-#pragma once
-.public CreateMonsterSummaryFromMonster
-.public DUNGEON_PTR
-.public EntityIsValid__022ECDC0
-.public GetMonsterName
-.public GetStringFromFileVeneer
-.public memset
-.public ov29_0237C974
-.public strcpy

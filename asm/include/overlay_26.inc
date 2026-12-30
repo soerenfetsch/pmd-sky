@@ -49,7 +49,7 @@
 .public sub_0204AFD0
 .public sub_0204F0A0
 .public sub_0204F1B4
-.public sub_0204F244
+.public GetDungeonResult
 .public sub_02056318
 .public sub_0205633C
 .public sub_020577BC

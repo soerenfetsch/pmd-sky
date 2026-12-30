@@ -29,6 +29,44 @@ enum terrain_type
     TERRAIN_TYPE_STAIRS = 1 << 9, // x200
 };
 
+// Summary of a completed dungeon expedition
+struct dungeon_result {
+    // 0x0: Display name of the source of the dungeon end reason (e.g entity that caused the faint)
+    char cause_name[0x1E];
+    // 0x1E: Display name for the fainted monster
+    char target_name[0x1E];
+    // 0x3C: A monster name that is copied from dungeon::unk_fainted_monster_name. Maybe for
+    // situations where the player loses because the partner, escort, or accompanying monster
+    // fainted? Another poossible use is when leaving a dungeon after a mission?.
+    char other_monster_name[0x1E];
+    // 0x5A: The cause of the mission over. Identical to the damage source in HandleFaint,
+    // but can be set to some non-damage related reasons manually by the game. IE: "cleared the
+    // dungeon." and "succeeded in the rescue mission."
+    union damage_source end_reason;
+    // 0x5C: Copied from dungeon::id, upon fainting
+    enum dungeon_id dungeon_id;
+    // 0x5D: Copied from dungeon::floor, upon fainting
+    u8 floor;
+    // 0x5E: Item held by the fainted monster
+    struct item held_item;
+    // 0x64: Total experience points of the fainted monster
+    s32 exp;
+    // 0x68: Copy of the fainted monster's ACTUAL max hp (monster::max_hp_stat +
+    // monster::max_hp_boost), capped at 999
+    s16 max_hp;
+    // 0x6A: Copy of the fainted monster's offensive stats, {atk, sp_atk}
+    u8 offensive_stats[2];
+    // 0x6C: Copy of the fainted monster's defensive stats, {def, sp_def}
+    u8 defensive_stats[2];
+    // 0x6E: Copy of fainted monster's level
+    u8 level;
+    // 0x6F: Possibly alignment padding
+    u8 field_0x6F;
+    // 0x70: This is a monster summary related to the menu when leaving a dungeon. When
+    // succesfully exiting a dungeon it is the leader. May be other allies when they faint?
+    struct monster_summary getout_monster_summary;
+}; // Size: 0xE8
+
 struct monster_slots {
     struct entity* party_members[MAX_TEAM_MEMBERS];
     struct entity* wild_pokemon[DUNGEON_MAX_WILD_POKEMON];
@@ -1520,97 +1558,10 @@ struct dungeon {
     struct unk_02337EE8 field_0x286b0;
     u8 field_0x2ca0a;
     u8 field_0x2ca0b;
-    // 0x2CA0C: Holds the name for the entity that caused the faint. The exact size is a guess.
-    // Likely larger because of entities like the Explosion Trap.
-    char fainted_monster_cause_entity_name[10];
-    u8 field_0x2ca16;
-    u8 field_0x2ca17;
-    u8 field_0x2ca18;
-    u8 field_0x2ca19;
-    u8 field_0x2ca1a;
-    u8 field_0x2ca1b;
-    u8 field_0x2ca1c;
-    u8 field_0x2ca1d;
-    u8 field_0x2ca1e;
-    u8 field_0x2ca1f;
-    u8 field_0x2ca20;
-    u8 field_0x2ca21;
-    u8 field_0x2ca22;
-    u8 field_0x2ca23;
-    u8 field_0x2ca24;
-    u8 field_0x2ca25;
-    u8 field_0x2ca26;
-    u8 field_0x2ca27;
-    u8 field_0x2ca28;
-    u8 field_0x2ca29;
-    // 0x2CA2A: Holds the name for the monster that fainted. The exact size is a guess.
-    char fainted_monster_name[10];
-    u8 field_0x2ca34;
-    u8 field_0x2ca35;
-    u8 field_0x2ca36;
-    u8 field_0x2ca37;
-    u8 field_0x2ca38;
-    u8 field_0x2ca39;
-    u8 field_0x2ca3a;
-    u8 field_0x2ca3b;
-    u8 field_0x2ca3c;
-    u8 field_0x2ca3d;
-    u8 field_0x2ca3e;
-    u8 field_0x2ca3f;
-    u8 field_0x2ca40;
-    u8 field_0x2ca41;
-    u8 field_0x2ca42;
-    u8 field_0x2ca43;
-    u8 field_0x2ca44;
-    u8 field_0x2ca45;
-    u8 field_0x2ca46;
-    u8 field_0x2ca47;
-    // 0x2CA48: A monster name that is copied from dungeon::unk_fainted_monster_name. Maybe for
-    // situations where the player loses because the partner, escort, or accompanying monster
-    // fainted? Another poossible use is when leaving a dungeon after a mission? Exact size is
-    // a guess.
-    char loss_related_monster_name[10];
-    u8 field_0x2ca52;
-    u8 field_0x2ca53;
-    u8 field_0x2ca54;
-    u8 field_0x2ca55;
-    u8 field_0x2ca56;
-    u8 field_0x2ca57;
-    u8 field_0x2ca58;
-    u8 field_0x2ca59;
-    u8 field_0x2ca5a;
-    u8 field_0x2ca5b;
-    u8 field_0x2ca5c;
-    u8 field_0x2ca5d;
-    u8 field_0x2ca5e;
-    u8 field_0x2ca5f;
-    u8 field_0x2ca60;
-    u8 field_0x2ca61;
-    u8 field_0x2ca62;
-    u8 field_0x2ca63;
-    u8 field_0x2ca64;
-    u8 field_0x2ca65;
-    // 0x02CA66: The cause of the mission over. Identical to the damage source in HandleFaint,
-    // but can be set to some non-damage related reasons manually by the game. IE: "cleared the
-    // dungeon." and "succeeded in the rescue mission."
-    union damage_source fainted_monster_dungeon_end_reason;
-    enum dungeon_id fainted_id; // 0x2CA68: Copied from dungeon::id, upon fainting.
-    u8 fainted_floor;          // 0x2CA69: Copied from dungeon::floor, upon fainting.
-    // 0x2CA6A: Copy of the fainted monster's held item.
-    struct item fainted_monster_held_item;
-    int fainted_monster_exp; // 0x2CA70: Copy of fainted monster's experience.
-    // 0x2CA74: Copy of the fainted monster's ACTUAL max hp (monster::max_hp_stat +
-    // monster::max_hp_boost)
-    s16 fainted_monster_max_hp;
-    // 0x2CA76: Copy of the fainted monster's offensive stats.
-    u8 fainted_monster_offensive_stats[2];
-    // 0x2CA78: Copy of the fainted monster's defenive stats.
-    u8 fainted_monster_defensive_stats[2];
-    u8 fainted_monster_level; // 0x2CA7A: Copy of fainted monster's level.
-    u8 field_0x2ca7b;
-    // 0x2CA7C: This is a monster summary related to the menu when leaving a dungeon. When
-    // succesfully exiting a dungeon it is the leader. May be other allies when they faint?
-    struct monster_summary getout_monster_summary;
+    // 0x2CA0C: Summary of the dungeon expedition, populated by
+    // CreateDungeonResult and copied into
+    // dungeon_init::result_summary when leaving the dungeon.
+    struct dungeon_result result;
     // 0x2CAF4: One more than the maximum number of floors in the current dungeon
     u8 n_floors_plus_one;
     u8 field_0x2caf5;

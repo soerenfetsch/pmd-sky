@@ -1,12 +1,10 @@
 #include "directory_file.h"
-
-extern const struct unk_02094C18 _02094C18;
-
+#include "dungeon.h"
 #include "file_rom.h"
 #include "debug.h"
 #include "main_02001188.h"
 
-
+extern const struct dungeon_result DEFAULT_DUNGEON_RESULT;
 extern char STRING_FILE_DIRECTORY_INIT;
 
 
@@ -40,7 +38,7 @@ u32 DirectoryFile_LoadDirectoryFile(struct directory *pack_file,void *output_buf
   return toc_entry->length;
 }
 
-void sub_0200C4CC(struct unk_02094C18* dst)
+void CopyDefaultDungeonResult(struct dungeon_result* dst)
 {
-    *dst = _02094C18;
+    *dst = DEFAULT_DUNGEON_RESULT;
 }

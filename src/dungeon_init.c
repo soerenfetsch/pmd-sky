@@ -2,12 +2,12 @@
 #include "dungeon_init_2.h"
 #include "enums.h"
 #include "game_mode.h"
+#include "main_0205B77C.h"
 #include "main_0205BD14.h"
 #include "nitro/types.h"
 #include "progression.h"
 #include "script_variable.h"
 
-extern s8 _022AB4F8;
 extern u8 _022AB510;
 extern u32 _022AB5A8;
 extern struct dungeon_init DUNGEON_INIT_MAIN;
@@ -30,16 +30,13 @@ extern u8* GUEST_MONSTER_BIDOOF_4;
 extern u8* GUEST_MONSTER_SHAYMIN_LAND;
 extern u8* GUEST_MONSTER_SNOVER_2;
 
-struct unk* sub_0205B77C();
 void sub_0205BB7C(void*, s8);
 extern void AddGuestMonster(void*, u8, void*);
 
 // Appears to be initialising a dungeon for a special case not
 // handled by InitDungeonInit
 void sub_0204E974(s8 arg0) {
-    struct unk* unk0;
-
-    unk0 = sub_0205B77C();
+    u8 *entry = sub_0205B77C(arg0);
     DUNGEON_INIT_MAIN.dungeon_objective = 2;
     DUNGEON_INIT_MAIN.fade_out_mode = -1;
     // Dungeon index 0xD6 maps to dungeon ID 0 in DUNGEON_SWAP_ID_TABLE
@@ -60,11 +57,11 @@ void sub_0204E974(s8 arg0) {
     DUNGEON_INIT_MAIN.force_disable_recruiting = FALSE;
     DUNGEON_INIT_MAIN.skip_faint_animation_flag = FALSE;
     // 0xDA is very close to the size of DUNGEON_SWAP_ID_TABLE, which has 0xDB entries
-    if ((u32) (u8) (unk0->unk4 + 0xDA) <= 5) {
+    if ((u32) (u8) (entry[4] + 0xDA) <= 5) {
         DUNGEON_INIT_MAIN.nonstory_flag = FALSE;
         DUNGEON_INIT_MAIN.force_disable_recruiting = TRUE;
     }
-    _022AB4F8 = 1;
+    _022AB4F8[0] = TRUE;
 }
 
 void InitDungeonInit(struct dungeon_init* dg_init, s16 dungeon_idx)

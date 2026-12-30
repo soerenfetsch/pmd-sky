@@ -1,9 +1,16 @@
 #include "overlay_29_022ED01C.h"
 #include "dungeon.h"
+#include "main_0200330C.h"
 
 extern struct dungeon *DUNGEON_PTR;
 
-s32 AreLateGameTrapsEnabled(enum fixed_room_id fixed_room_id);
+void CopyDungeonResult(struct dungeon_result *dest)
+{
+    if (DUNGEON_PTR != NULL)
+        *dest = DUNGEON_PTR->result;
+    else
+        MemZero((u8*)dest, sizeof(struct dungeon_result));
+}
 
 void SetForcedLossReason(enum forced_loss_reason reason)
 {

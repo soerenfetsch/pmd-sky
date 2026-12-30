@@ -1,0 +1,605 @@
+	.include "asm/macros.inc"
+	.include "main_0204E210.inc"
+
+	.text
+
+	arm_func_start sub_0204E210
+sub_0204E210: ; 0x0204E210
+	stmdb sp!, {r3, lr}
+	bl GetGameMode
+	cmp r0, #1
+	mov r0, #0
+	bhi _0204E2AC
+	mov r2, r0
+	mov r1, #0x32
+	bl LoadScriptVariableValueAtIndex
+	cmp r0, #6
+	cmpne r0, #0xa
+	mov r0, #0
+	bne _0204E258
+	mov r2, r0
+	mov r1, #0x2e
+	bl LoadScriptVariableValueAtIndex
+	mov r0, r0, lsl #0x18
+	mov r0, r0, asr #0x18
+	ldmia sp!, {r3, pc}
+_0204E258:
+	mov r1, #0x32
+	mov r2, #1
+	bl LoadScriptVariableValueAtIndex
+	cmp r0, #6
+	cmpne r0, #0xa
+	mov r0, #0
+	bne _0204E28C
+	mov r1, #0x2e
+	mov r2, #1
+	bl LoadScriptVariableValueAtIndex
+	mov r0, r0, lsl #0x18
+	mov r0, r0, asr #0x18
+	ldmia sp!, {r3, pc}
+_0204E28C:
+	mov r1, #0x32
+	mov r2, #2
+	bl LoadScriptVariableValueAtIndex
+	cmp r0, #6
+	cmpne r0, #0xa
+	bne _0204E2D4
+	mov r0, #2
+	ldmia sp!, {r3, pc}
+_0204E2AC:
+	mov r1, #0x2c
+	bl LoadScriptVariableValue
+	cmp r0, #6
+	bne _0204E2D4
+	mov r0, #0
+	mov r1, #0x28
+	bl LoadScriptVariableValue
+	mov r0, r0, lsl #0x18
+	mov r0, r0, asr #0x18
+	ldmia sp!, {r3, pc}
+_0204E2D4:
+	mvn r0, #0
+	ldmia sp!, {r3, pc}
+	arm_func_end sub_0204E210
+
+	arm_func_start sub_0204E2DC
+sub_0204E2DC: ; 0x0204E2DC
+	stmdb sp!, {r4, lr}
+	mov r4, r0
+	bl GetGameMode
+	strb r0, [r4]
+	cmp r0, #1
+	mov r0, #0
+	bhi _0204E398
+	mov r2, r0
+	mov r1, #0x32
+	bl LoadScriptVariableValueAtIndex
+	cmp r0, #6
+	cmpne r0, #0xa
+	mov r0, #0
+	bne _0204E334
+	mov r3, #2
+	mov r2, r0
+	mov r1, #0x2e
+	strb r3, [r4]
+	bl LoadScriptVariableValueAtIndex
+	mov r0, r0, lsl #0x18
+	mov r0, r0, asr #0x18
+	ldmia sp!, {r4, pc}
+_0204E334:
+	mov r1, #0x32
+	mov r2, #1
+	bl LoadScriptVariableValueAtIndex
+	cmp r0, #6
+	cmpne r0, #0xa
+	mov r0, #0
+	bne _0204E370
+	mov r3, #3
+	mov r1, #0x2e
+	mov r2, #1
+	strb r3, [r4]
+	bl LoadScriptVariableValueAtIndex
+	mov r0, r0, lsl #0x18
+	mov r0, r0, asr #0x18
+	ldmia sp!, {r4, pc}
+_0204E370:
+	mov r1, #0x32
+	mov r2, #2
+	bl LoadScriptVariableValueAtIndex
+	cmp r0, #6
+	cmpne r0, #0xa
+	bne _0204E3C0
+	mov r0, #4
+	strb r0, [r4]
+	mov r0, #2
+	ldmia sp!, {r4, pc}
+_0204E398:
+	mov r1, #0x2c
+	bl LoadScriptVariableValue
+	cmp r0, #6
+	bne _0204E3C0
+	mov r0, #0
+	mov r1, #0x28
+	bl LoadScriptVariableValue
+	mov r0, r0, lsl #0x18
+	mov r0, r0, asr #0x18
+	ldmia sp!, {r4, pc}
+_0204E3C0:
+	mvn r0, #0
+	ldmia sp!, {r4, pc}
+	arm_func_end sub_0204E2DC
+
+	arm_func_start sub_0204E3C8
+sub_0204E3C8: ; 0x0204E3C8
+	stmdb sp!, {r3, lr}
+	bl sub_02048BFC
+	cmp r0, #2
+	bne _0204E400
+	bl sub_02048CB8
+	ldr r1, _0204E408 ; =0x000F1207
+	cmp r0, r1
+	bne _0204E400
+	mov r0, #1
+	mov r1, #0
+	bl GetSosMailCount
+	cmp r0, #0
+	moveq r0, #1
+	ldmeqia sp!, {r3, pc}
+_0204E400:
+	mov r0, #0
+	ldmia sp!, {r3, pc}
+	.align 2, 0
+_0204E408: .word 0x000F1207
+	arm_func_end sub_0204E3C8
+
+	arm_func_start sub_0204E40C
+sub_0204E40C: ; 0x0204E40C
+	stmdb sp!, {r3, lr}
+	bl sub_02048BFC
+	cmp r0, #2
+	bne _0204E458
+	bl sub_02048CB8
+	ldr r1, _0204E460 ; =0x000F1207
+	cmp r0, r1
+	bne _0204E458
+	mov r0, #1
+	mov r1, #0
+	bl GetSosMailCount
+	cmp r0, #0
+	bne _0204E458
+	mov r0, #7
+	mov r1, #0
+	bl GetSosMailCount
+	cmp r0, #0
+	movne r0, #1
+	ldmneia sp!, {r3, pc}
+_0204E458:
+	mov r0, #0
+	ldmia sp!, {r3, pc}
+	.align 2, 0
+_0204E460: .word 0x000F1207
+	arm_func_end sub_0204E40C
+
+	arm_func_start sub_0204E464
+sub_0204E464: ; 0x0204E464
+	stmdb sp!, {r3, lr}
+	bl sub_02048BFC
+	cmp r0, #2
+	bne _0204E4B0
+	bl sub_02048CB8
+	ldr r1, _0204E4B8 ; =0x000F1207
+	cmp r0, r1
+	bne _0204E4B0
+	mov r0, #1
+	mov r1, #0
+	bl GetSosMailCount
+	cmp r0, #0
+	beq _0204E4B0
+	mov r0, #7
+	mov r1, #0
+	bl GetSosMailCount
+	cmp r0, #0
+	moveq r0, #1
+	ldmeqia sp!, {r3, pc}
+_0204E4B0:
+	mov r0, #0
+	ldmia sp!, {r3, pc}
+	.align 2, 0
+_0204E4B8: .word 0x000F1207
+	arm_func_end sub_0204E464
+
+	arm_func_start sub_0204E4BC
+sub_0204E4BC: ; 0x0204E4BC
+	stmdb sp!, {r3, lr}
+	bl sub_02048BFC
+	cmp r0, #2
+	bne _0204E4E0
+	bl sub_02048CB8
+	ldr r1, _0204E4E8 ; =0x000F1207
+	cmp r0, r1
+	moveq r0, #0
+	ldmeqia sp!, {r3, pc}
+_0204E4E0:
+	mov r0, #1
+	ldmia sp!, {r3, pc}
+	.align 2, 0
+_0204E4E8: .word 0x000F1207
+	arm_func_end sub_0204E4BC
+
+	arm_func_start sub_0204E4EC
+sub_0204E4EC: ; 0x0204E4EC
+	stmdb sp!, {r4, lr}
+	bl sub_02048CB8
+	mov r4, r0
+	bl sub_02048BFC
+	cmp r0, #2
+	bne _0204E524
+	ldr r1, _0204E52C ; =0x000F1207
+	cmp r4, r1
+	addne r0, r1, #1
+	cmpne r4, r0
+	addne r0, r1, #3
+	cmpne r4, r0
+	movne r0, #1
+	ldmneia sp!, {r4, pc}
+_0204E524:
+	mov r0, #0
+	ldmia sp!, {r4, pc}
+	.align 2, 0
+_0204E52C: .word 0x000F1207
+	arm_func_end sub_0204E4EC
+
+	arm_func_start sub_0204E530
+sub_0204E530: ; 0x0204E530
+	stmdb sp!, {r3, lr}
+	bl sub_02048BFC
+	cmp r0, #1
+	bne _0204E57C
+	mov r0, #1
+	mov r1, #0
+	bl GetSosMailCount
+	cmp r0, #0
+	bne _0204E57C
+	mov r0, #7
+	mov r1, #0
+	bl GetSosMailCount
+	cmp r0, #0
+	bne _0204E57C
+	bl sub_0204E210
+	mvn r1, #0
+	cmp r0, r1
+	moveq r0, #1
+	ldmeqia sp!, {r3, pc}
+_0204E57C:
+	mov r0, #0
+	ldmia sp!, {r3, pc}
+	arm_func_end sub_0204E530
+
+	arm_func_start sub_0204E584
+sub_0204E584: ; 0x0204E584
+	stmdb sp!, {r3, lr}
+	bl sub_02048BFC
+	cmp r0, #1
+	bne _0204E5DC
+	mov r0, #1
+	mov r1, #0
+	bl GetSosMailCount
+	cmp r0, #0
+	bne _0204E5DC
+	mov r0, #7
+	mov r1, #0
+	bl GetSosMailCount
+	cmp r0, #0
+	bne _0204E5DC
+	bl sub_0204E210
+	mvn r1, #0
+	cmp r0, r1
+	bne _0204E5DC
+	bl sub_0205633C
+	cmp r0, #0
+	moveq r0, #1
+	ldmeqia sp!, {r3, pc}
+_0204E5DC:
+	mov r0, #0
+	ldmia sp!, {r3, pc}
+	arm_func_end sub_0204E584
+
+	arm_func_start sub_0204E5E4
+sub_0204E5E4: ; 0x0204E5E4
+	stmdb sp!, {r3, lr}
+	bl sub_02048BFC
+	cmp r0, #1
+	bne _0204E63C
+	mov r0, #1
+	mov r1, #0
+	bl GetSosMailCount
+	cmp r0, #0
+	bne _0204E63C
+	mov r0, #7
+	mov r1, #0
+	bl GetSosMailCount
+	cmp r0, #0
+	bne _0204E63C
+	bl sub_0204E210
+	mvn r1, #0
+	cmp r0, r1
+	bne _0204E63C
+	bl sub_02056360
+	cmp r0, #0
+	moveq r0, #1
+	ldmeqia sp!, {r3, pc}
+_0204E63C:
+	mov r0, #0
+	ldmia sp!, {r3, pc}
+	arm_func_end sub_0204E5E4
+
+	arm_func_start sub_0204E644
+sub_0204E644: ; 0x0204E644
+	stmdb sp!, {r3, lr}
+	mov r0, #4
+	bl GetResolvedPerformanceProgressFlag
+	cmp r0, #0
+	beq _0204E69C
+	bl sub_02048BFC
+	cmp r0, #1
+	bne _0204E69C
+	mov r0, #1
+	mov r1, #0
+	bl GetSosMailCount
+	cmp r0, #0
+	bne _0204E69C
+	mov r0, #7
+	mov r1, #0
+	bl GetSosMailCount
+	cmp r0, #0
+	bne _0204E69C
+	bl sub_0205633C
+	cmp r0, #0
+	moveq r0, #1
+	ldmeqia sp!, {r3, pc}
+_0204E69C:
+	mov r0, #0
+	ldmia sp!, {r3, pc}
+	arm_func_end sub_0204E644
+
+	arm_func_start sub_0204E6A4
+sub_0204E6A4: ; 0x0204E6A4
+	stmdb sp!, {r3, lr}
+	bl sub_02048BFC
+	cmp r0, #2
+	bne _0204E6F0
+	bl sub_02048CB8
+	ldr r1, _0204E6F8 ; =0x000F1207
+	cmp r0, r1
+	bne _0204E6F0
+	mov r0, #1
+	mov r1, #0
+	bl GetSosMailCount
+	cmp r0, #0
+	beq _0204E6F0
+	mov r0, #7
+	mov r1, #0
+	bl GetSosMailCount
+	cmp r0, #0
+	moveq r0, #1
+	ldmeqia sp!, {r3, pc}
+_0204E6F0:
+	mov r0, #0
+	ldmia sp!, {r3, pc}
+	.align 2, 0
+_0204E6F8: .word 0x000F1207
+	arm_func_end sub_0204E6A4
+
+	arm_func_start GetDungeonObjective
+GetDungeonObjective: ; 0x0204E6FC
+	ldr r0, _0204E708 ; =DUNGEON_INIT_MAIN
+	ldrsb r0, [r0, #0xd]
+	bx lr
+	.align 2, 0
+_0204E708: .word DUNGEON_INIT_MAIN
+	arm_func_end GetDungeonObjective
+
+	arm_func_start sub_0204E70C
+sub_0204E70C: ; 0x0204E70C
+	stmdb sp!, {r4, lr}
+	ldr r0, _0204E75C ; =DUNGEON_INIT_MAIN
+	ldrsb r4, [r0, #0xd]
+	and r1, r4, #0xff
+	cmp r1, #1
+	bhi _0204E754
+	ldrsh r0, [r0, #2]
+	bl GetDungeonModeSpecial
+	cmp r0, #1
+	beq _0204E744
+	cmp r0, #2
+	beq _0204E74C
+	cmp r0, #3
+	bne _0204E754
+_0204E744:
+	mov r0, #0
+	ldmia sp!, {r4, pc}
+_0204E74C:
+	mov r0, #1
+	ldmia sp!, {r4, pc}
+_0204E754:
+	mov r0, r4
+	ldmia sp!, {r4, pc}
+	.align 2, 0
+_0204E75C: .word DUNGEON_INIT_MAIN
+	arm_func_end sub_0204E70C
+
+	arm_func_start GetDungeonIdx
+GetDungeonIdx: ; 0x0204E760
+	ldr r0, _0204E76C ; =DUNGEON_INIT_MAIN
+	ldrsh r0, [r0, #2]
+	bx lr
+	.align 2, 0
+_0204E76C: .word DUNGEON_INIT_MAIN
+	arm_func_end GetDungeonIdx
+
+	arm_func_start GetDungeonId
+GetDungeonId: ; 0x0204E770
+	ldr r0, _0204E77C ; =DUNGEON_INIT_MAIN
+	ldrb r0, [r0]
+	bx lr
+	.align 2, 0
+_0204E77C: .word DUNGEON_INIT_MAIN
+	arm_func_end GetDungeonId
+
+	arm_func_start GetDungeonStartingFloor
+GetDungeonStartingFloor: ; 0x0204E780
+	ldr r0, _0204E78C ; =DUNGEON_INIT_MAIN
+	ldrb r0, [r0, #0x14]
+	bx lr
+	.align 2, 0
+_0204E78C: .word DUNGEON_INIT_MAIN
+	arm_func_end GetDungeonStartingFloor
+
+	arm_func_start LoadDungeonInitMain
+LoadDungeonInitMain: ; 0x0204E790
+	stmdb sp!, {r4, lr}
+	ldr lr, _0204E7B4 ; =DUNGEON_INIT_MAIN
+	mov r4, r0
+	mov ip, #0xb
+_0204E7A0:
+	ldmia lr!, {r0, r1, r2, r3}
+	stmia r4!, {r0, r1, r2, r3}
+	subs ip, ip, #1
+	bne _0204E7A0
+	ldmia sp!, {r4, pc}
+	.align 2, 0
+_0204E7B4: .word DUNGEON_INIT_MAIN
+	arm_func_end LoadDungeonInitMain
+
+	arm_func_start sub_0204E7B8
+sub_0204E7B8: ; 0x0204E7B8
+	stmdb sp!, {r3, lr}
+	ldr r1, _0204E8E0 ; =DUNGEON_INIT_MAIN
+	mov r0, #0
+	ldrsb r2, [r1, #0xd]
+	mov r1, #0x28
+	bl SaveScriptVariableValue
+	ldr r1, _0204E8E0 ; =DUNGEON_INIT_MAIN
+	mov r0, #0
+	ldrsh r2, [r1, #2]
+	mov r1, #0x27
+	bl SaveScriptVariableValue
+	ldr r1, _0204E8E0 ; =DUNGEON_INIT_MAIN
+	mov r0, #0
+	ldrsh r2, [r1, #2]
+	mov r1, #0x29
+	bl SaveScriptVariableValue
+	mov r0, #0
+	mov r1, #0x2c
+	mov r2, #6
+	bl SaveScriptVariableValue
+	mov r0, #0
+	mov r1, #0x2b
+	mov r2, #6
+	bl SaveScriptVariableValue
+	ldr r0, _0204E8E0 ; =DUNGEON_INIT_MAIN
+	ldrsb r0, [r0, #0xd]
+	cmp r0, #3
+	addls pc, pc, r0, lsl #2
+	b _0204E8D4
+_0204E82C: ; jump table
+	b _0204E8D4 ; case 0
+	b _0204E83C ; case 1
+	b _0204E8B0 ; case 2
+	b _0204E8D4 ; case 3
+_0204E83C:
+	mov r0, #0
+	mov r1, #0x27
+	mov r2, #0xd7
+	bl SaveScriptVariableValue
+	ldr r0, _0204E8E0 ; =DUNGEON_INIT_MAIN
+	ldr r1, _0204E8E4 ; =PENDING_MISSION_CLIENT
+	ldrb r0, [r0]
+	bl sub_0205F00C
+	cmp r0, #0
+	beq _0204E8D4
+	ldr r1, _0204E8E0 ; =DUNGEON_INIT_MAIN
+	ldrb r1, [r1, #0x1d]
+	cmp r1, #0
+	beq _0204E8A0
+	add r0, r0, #4
+	bl GetMissionRank__0204FAE0
+	ldr r1, _0204E8E8 ; =CLIENT_LEVEL_TABLE
+	mov r0, r0, lsl #1
+	ldrsh r1, [r1, r0]
+	ldr r3, _0204E8E0 ; =DUNGEON_INIT_MAIN
+	mov ip, #1
+	ldr r0, _0204E8E4 ; =PENDING_MISSION_CLIENT
+	mov r2, #0
+	strb ip, [r3, #0x1d]
+	bl ApplyLevelUpBoostsToGroundMonster
+_0204E8A0:
+	ldr r0, _0204E8E0 ; =DUNGEON_INIT_MAIN
+	mov r1, #1
+	strb r1, [r0, #0xf]
+	b _0204E8D4
+_0204E8B0:
+	mov r0, #0
+	mov r1, #0x27
+	mov r2, #0xd6
+	bl SaveScriptVariableValue
+	ldr r1, _0204E8E0 ; =DUNGEON_INIT_MAIN
+	mov r0, #0
+	ldrsb r2, [r1, #0x12]
+	mov r1, #0x29
+	bl SaveScriptVariableValue
+_0204E8D4:
+	ldr r0, _0204E8E0 ; =DUNGEON_INIT_MAIN
+	ldrsb r0, [r0, #0xd]
+	ldmia sp!, {r3, pc}
+	.align 2, 0
+_0204E8E0: .word DUNGEON_INIT_MAIN
+_0204E8E4: .word PENDING_MISSION_CLIENT
+_0204E8E8: .word CLIENT_LEVEL_TABLE
+	arm_func_end sub_0204E7B8
+
+	arm_func_start sub_0204E8EC
+sub_0204E8EC: ; 0x0204E8EC
+	stmdb sp!, {r4, lr}
+	movs r4, r0
+	beq _0204E920
+	ldr lr, _0204E944 ; =DUNGEON_INIT_MAIN
+	mov ip, #0xb
+_0204E900:
+	ldmia r4!, {r0, r1, r2, r3}
+	stmia lr!, {r0, r1, r2, r3}
+	subs ip, ip, #1
+	bne _0204E900
+	ldr r0, _0204E948 ; =_022AB4F8
+	mov r1, #1
+	strb r1, [r0]
+	ldmia sp!, {r4, pc}
+_0204E920:
+	mov r3, #0
+	ldr r0, _0204E944 ; =DUNGEON_INIT_MAIN
+	sub r2, r3, #1
+	strb r2, [r0, #0xd]
+	ldr r1, _0204E948 ; =_022AB4F8
+	strb r2, [r0, #0xe]
+	strb r3, [r1]
+	strh r2, [r0, #2]
+	ldmia sp!, {r4, pc}
+	.align 2, 0
+_0204E944: .word DUNGEON_INIT_MAIN
+_0204E948: .word _022AB4F8
+	arm_func_end sub_0204E8EC
+
+	arm_func_start SetEnterDungeon
+SetEnterDungeon: ; 0x0204E94C
+	stmdb sp!, {r3, lr}
+	mov r1, r0
+	ldr r0, _0204E96C ; =DUNGEON_INIT_MAIN
+	bl InitDungeonInit
+	ldr r0, _0204E970 ; =_022AB4F8
+	mov r1, #1
+	strb r1, [r0]
+	ldmia sp!, {r3, pc}
+	.align 2, 0
+_0204E96C: .word DUNGEON_INIT_MAIN
+_0204E970: .word _022AB4F8
+	arm_func_end SetEnterDungeon

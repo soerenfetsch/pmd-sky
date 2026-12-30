@@ -5,18 +5,7 @@
 #include "dungeon_location_seed.h"
 #include "util.h"
 #include "item.h"
-#include "directory_file.h"
-
-// Unknown struct used during dungeon initialisation
-struct unk {
-    u8 padding[4];
-    u8 unk4;
-};
-
-// Unknown struct included in the dungeon_init struct
-struct unk_dungeon_init {
-    u8 unk0[232];
-};
+#include "dungeon.h"
 
 // A struct used to init certain values in the dungeon struct when entering dungeon mode.
 // Gets initialized in ground mode.
@@ -75,7 +64,7 @@ struct dungeon_init {
     // rescue PRNG preseed (at 0xBC); the two remaining bytes are cleared.
     dungeon_location_seed result_location_seed;
     // 0xC0: Contains the expedition summary data
-    struct unk_02094C18 result_summary;
+    struct dungeon_result result_summary;
     u8 field_0x1A8;
     // Probably padding, these bytes aren't accessed by the funtion that inits this struct
     u8 field_0x1A9;
@@ -83,6 +72,11 @@ struct dungeon_init {
     u8 field_0x1AB;
 };
 
+// Seems to track dungeon setup and result availability
+extern u8 _022AB4F8[];
+extern struct dungeon_result DUNGEON_RESULT;
+
+void sub_0204E8EC(void *init);
 void sub_0204E974(s8 arg0);
 void InitDungeonInit(struct dungeon_init* dg_init, s16 dungeon_idx);
 s32 IsNoLossPenaltyDungeon(s16 dungeon_id);

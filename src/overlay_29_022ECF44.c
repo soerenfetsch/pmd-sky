@@ -5,5 +5,5 @@ extern struct dungeon *DUNGEON_PTR;
 
 bool8 IsDungeonEndReasonFailure(void)
 {
-    return (s16) DUNGEON_PTR->fainted_monster_dungeon_end_reason.other < DAMAGE_SOURCE_ESCAPE;
+    return (s16) DUNGEON_PTR->result.end_reason.other < DAMAGE_SOURCE_ESCAPE;
 }

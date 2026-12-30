@@ -2,6 +2,7 @@
 #define PMDSKY_OVERLAY_29_022ED01C_H
 
 #include "dungeon.h"
+void CopyDungeonResult(struct dungeon_result *dest);
 void SetForcedLossReason(enum forced_loss_reason reason);
 enum forced_loss_reason GetForcedLossReason(void);
 

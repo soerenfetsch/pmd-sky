@@ -1,5 +1,6 @@
 #include "audio.h"
 #include "dg.h"
+#include "dungeon_audio.h"
 #include "spawn_1.h"
 #include "options.h"
 #include "overlay_29_023383A8.h"
@@ -16,13 +17,13 @@
 #include "overlay_29_022EA968.h"
 #include "weather.h"
 #include "overlay_29_022EA9CC.h"
+#include "overlay_29_022ECDC0.h"
 #include "overlay_29_022ED01C.h"
 #include "overlay_29_02338850.h"
 #include "dg_uty.h"
 #include "main_0204D188.h"
 #include "dungeon_recruitment_2.h"
 #include "main_0204FB9C.h"
-#include "dg_random.h"
 #include "run_dungeon_1.h"
 #include "overlay_29_022ECF44.h"
 #include "overlay_29_022EC7E8.h"
@@ -44,11 +45,8 @@
 #include "overlay_29_0234BA54.h"
 #include "overlay_10_022BFD58.h"
 #include "overlay_29_022DEAB0.h"
-#include "overlay_29_022DEAB0.h"
 #include "dg_camera.h"
 #include "overlay_29_022E563C.h"
-#include "overlay_29_022E869C.h"
-#include "overlay_29_022E9FC0.h"
 #include "overlay_29_0230558C.h"
 #include "special_move_types.h"
 #include "overlay_29_023350D8.h"
@@ -67,7 +65,6 @@ extern void TryActivateAcuteSniffer(bool8 param_1);
 extern void ChangeGiratinaFormIfSkyDungeon(enum dungeon_id dungeon_id);
 extern void ClearHiddenStairs(void);
 extern void CountItemsOnFloorForAcuteSniffer(void);
-extern void CreateMonsterSummaryFromEntityOuter(s32 reason, struct entity *source, struct entity *target, const u8 *name);
 extern void DeleteAllMonsterSpriteFiles(void);
 extern void DetermineAllTilesWalkableNeighbors(void);
 extern void DisplayFloorCard(int duration);
@@ -141,9 +138,7 @@ extern void ov29_022E6F94(void);
 extern void ov29_022E8708(void);
 extern void ov29_022E8BFC(bool8 value);
 extern void ov29_022E9F18(void);
-extern void InitFloorMusic(void);
 extern bool8 ov29_022ECF78(void);
-extern void ov29_022ECFB8(struct unk_02094C18 *summary);
 extern void ov29_022ED030(void);
 extern void ov29_022ED0B0(void);
 extern void ov29_022EF738(void);
@@ -960,11 +955,11 @@ s32 RunDungeon(struct dungeon_init *dungeon_init_data, struct dungeon *dungeon)
 
             if (GetForcedLossReason() == FORCED_LOSS_ESCORT_FAINTED)
             {
-                CreateMonsterSummaryFromEntityOuter(0x266, leader, leader, DUNGEON_PTR[0]->unk_fainted_monster_name);
+                CreateDungeonResult(DAMAGE_SOURCE_OTHER_MONSTER_FAINTED, leader, leader, DUNGEON_PTR[0]->unk_fainted_monster_name);
             }
             else
             {
-                CreateMonsterSummaryFromEntityOuter(0x261, leader, leader, NULL);
+                CreateDungeonResult(DAMAGE_SOURCE_CLIENT_FAINTED, leader, leader, NULL);
             }
         }
 
@@ -1017,13 +1012,13 @@ s32 RunDungeon(struct dungeon_init *dungeon_init_data, struct dungeon *dungeon)
             // Documented to be when using escape orb
             if (successful_exit_tracker == 1)
             {
-                CreateMonsterSummaryFromEntityOuter(0x279, NULL, GetLeader(), NULL);
+                CreateDungeonResult(DAMAGE_SOURCE_ESCAPE, NULL, GetLeader(), NULL);
                 handled = TRUE;
             }
             // Documented to be when completing a mission
             else if (successful_exit_tracker == 2)
             {
-                CreateMonsterSummaryFromEntityOuter(0x27c, NULL, GetLeader(), NULL);
+                CreateDungeonResult(DAMAGE_SOURCE_MISSION_COMPLETE, NULL, GetLeader(), NULL);
                 if (DUNGEON_PTR[0]->thief_alert)
                 {
                     IncrementNbSteals();
@@ -1032,7 +1027,7 @@ s32 RunDungeon(struct dungeon_init *dungeon_init_data, struct dungeon *dungeon)
             }
             else if (successful_exit_tracker == 3)
             {
-                CreateMonsterSummaryFromEntityOuter(0x27d, NULL, GetLeader(), NULL);
+                CreateDungeonResult(DAMAGE_SOURCE_BEFRIEND_MEW, NULL, GetLeader(), NULL);
                 if (DUNGEON_PTR[0]->thief_alert)
                 {
                     IncrementNbSteals();
@@ -1041,7 +1036,7 @@ s32 RunDungeon(struct dungeon_init *dungeon_init_data, struct dungeon *dungeon)
             }
             else if (successful_exit_tracker == 4)
             {
-                CreateMonsterSummaryFromEntityOuter(0x27a, NULL, GetLeader(), NULL);
+                CreateDungeonResult(DAMAGE_SOURCE_DUNGEON_CLEAR, NULL, GetLeader(), NULL);
                 handled = TRUE;
             }
             else if (successful_exit_tracker == 5)
@@ -1055,7 +1050,7 @@ s32 RunDungeon(struct dungeon_init *dungeon_init_data, struct dungeon *dungeon)
                     GetFloorType() == 2 &&
                     DUNGEON_PTR[0]->floor_loop_status == FLOOR_LOOP_NEXT_FLOOR)
                 {
-                    CreateMonsterSummaryFromEntityOuter(0x27b, NULL, GetLeader(), NULL);
+                    CreateDungeonResult(DAMAGE_SOURCE_RESCUE_SUCCESS, NULL, GetLeader(), NULL);
                     if (DUNGEON_PTR[0]->thief_alert)
                     {
                         IncrementNbSteals();
@@ -1072,7 +1067,7 @@ s32 RunDungeon(struct dungeon_init *dungeon_init_data, struct dungeon *dungeon)
                     if ((s8)dungeon_loc->dungeon_objective == OBJECTIVE_UNK_GAME_MODE_5 &&
                         (u32)GetMaxReachedFloor(dungeon_loc->id) <= dungeon_loc->floor)
                     {
-                        CreateMonsterSummaryFromEntityOuter(0x27a, NULL, GetLeader(), NULL);
+                        CreateDungeonResult(DAMAGE_SOURCE_DUNGEON_CLEAR, NULL, GetLeader(), NULL);
                     }
                     else
                     {   struct dungeon *current_dungeon = DUNGEON_PTR[0];  // Needed for compilation
@@ -1085,7 +1080,7 @@ s32 RunDungeon(struct dungeon_init *dungeon_init_data, struct dungeon *dungeon)
                         current_dungeon = DUNGEON_PTR[0];
                         if (current_dungeon->floor + 1 >= current_dungeon->n_floors_plus_one)
                         {
-                            CreateMonsterSummaryFromEntityOuter(0x27a, NULL, GetLeader(), NULL);
+                            CreateDungeonResult(DAMAGE_SOURCE_DUNGEON_CLEAR, NULL, GetLeader(), NULL);
                         }
                         else
                         {
@@ -1107,7 +1102,7 @@ s32 RunDungeon(struct dungeon_init *dungeon_init_data, struct dungeon *dungeon)
 
         if (DUNGEON_PTR[0]->field_0xa == 0)
         {
-            ov29_022ECFB8(&dungeon_init_data->result_summary);
+            CopyDungeonResult(&dungeon_init_data->result_summary);
             DUNGEON_PTR[0]->thief_alert_event = FALSE;
             SetDungeonMusicOverrideEvent(0);
             DUNGEON_PTR[0]->monster_house_triggered_event = FALSE;

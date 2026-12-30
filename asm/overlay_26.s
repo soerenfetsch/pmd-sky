@@ -936,7 +936,7 @@ _0238AD5C: ; jump table
 	b _0238AE00 ; case 3
 _0238AD6C:
 	add r0, sp, #0
-	bl sub_0204F244
+	bl GetDungeonResult
 	cmp r0, #0
 	ldreq r0, _0238AE1C ; =EXIT_DUNGEON_2_STRUCT_PTR
 	moveq r1, #3
